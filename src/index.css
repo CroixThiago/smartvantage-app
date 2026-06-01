@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Define o Open Sans como padrão universal de leitura, Lora entra via classe utilitária font-heading */
+    font-family: theme('fontFamily.body');
+    background-color: theme('colors.surface.sunken');
+    color: theme('colors.brand.primary');
+    /* Otimização de renderização de fontes para painéis financeiros de alta densidade */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    /* Impede o scroll horizontal em visualizações móveis */
+    overflow-x: hidden;
+  }
+
+  /* Remoção global do outline-none nativo para garantir segurança WCAG AAA */
+  *:focus-visible {
+    outline: 2px solid theme('colors.feedback.success');
+    outline-offset: 2px;
+  }
+
+  /* Escala o H1 de 25px (Mobile) para até 36px (Desktop) de forma contínua */
+  h1 {
+    font-size: clamp(1.5625rem, 1.22rem + 1.56vw, 2.25rem);
+  }
+}
